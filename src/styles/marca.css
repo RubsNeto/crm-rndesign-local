@@ -1,0 +1,8 @@
+/* =============================================================================
+   O QUE É DA MARCA nas folhas gerais.
+
+   Entra depois do index.css e do jornada.css (src/main.tsx): o que for declarado aqui
+   vence os dois. Na Viver de IA não há o que trocar, porque os valores dela são os
+   padrões das outras folhas. A edição do Subido traz a dela, com os tokens do design
+   system e com as medidas que o kit lê com o padrão ao lado: `var(--via-r-botao, …)`.
+   ============================================================================= */

@@ -1,0 +1,19 @@
+project_id = "rn-crm-local"
+[api]
+port = 57421
+[db]
+port = 57422
+shadow_port = 57420
+major_version = 17
+[studio]
+enabled = false
+[inbucket]
+enabled = false
+[analytics]
+enabled = false
+[auth]
+site_url = "http://localhost:5188"
+enable_signup = false
+[edge_runtime]
+policy = "per_worker"
+inspector_port = 57483

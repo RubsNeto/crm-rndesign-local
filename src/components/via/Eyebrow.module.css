@@ -1,0 +1,9 @@
+/* 11 px em maiúsculas, no tom de apoio. A distância até o título é de quem usa. */
+.eyebrow {
+  color: var(--via-text-muted);
+  font-size: 0.6875rem;
+  font-weight: var(--via-peso-medio);
+  line-height: var(--via-lh-ui);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}

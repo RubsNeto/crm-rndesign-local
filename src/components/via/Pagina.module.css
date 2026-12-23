@@ -1,0 +1,35 @@
+/* Alinhada à esquerda, como a trilha e o título: uma coluna de leitura centrada num
+   canvas largo desalinharia o h1 da trilha "Você está em" logo acima. */
+.pagina {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  gap: var(--via-gap-pagina);
+  width: min(100%, var(--via-conteudo-max));
+  min-width: 0;
+  margin-inline: var(--via-pagina-margem, 0);
+}
+
+/* As estreitas começam na mesma borda da larga: o título não muda de lugar entre as telas. */
+.pagina[data-largura='leitura'],
+.pagina[data-largura='lista'] {
+  margin-left: var(--via-pagina-margem-estreita, 0);
+}
+
+.pagina[data-largura='leitura'] {
+  width: min(100%, var(--via-leitura-max));
+}
+
+.pagina[data-largura='lista'] {
+  width: min(100%, var(--via-lista-max));
+}
+
+/* Larga: a grade da semana e a lista com a mensagem ao lado (Agenda e E-mail). */
+.pagina[data-largura='larga'] {
+  width: min(100%, var(--via-conteudo-largo, var(--via-conteudo-max)));
+}
+
+/* Largura ampla: telas que usam a largura toda (fora da casca, mede igual). */
+.pagina[data-largura='ampla'] {
+  width: min(100%, var(--via-conteudo-amplo));
+}

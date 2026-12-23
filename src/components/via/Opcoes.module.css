@@ -1,0 +1,84 @@
+/* Escolha única em que cada opção se explica: o título e uma linha embaixo. */
+
+.opcoes {
+  display: grid;
+  gap: var(--via-esp-2);
+}
+
+.opcao {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--via-esp-3);
+  width: 100%;
+  padding: var(--via-esp-3) var(--via-esp-4);
+  border: 1px solid var(--via-linha);
+  border-radius: var(--via-r-item);
+  background: var(--via-branco);
+  color: var(--via-tinta);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    border-color var(--via-tr-estado),
+    background-color var(--via-tr-estado);
+}
+
+.opcao:hover {
+  border-color: var(--via-linha-forte);
+  background: var(--via-canvas);
+}
+
+.opcao:active {
+  background: var(--via-navy-06);
+}
+
+.opcao:focus-visible {
+  outline: none;
+  box-shadow: var(--via-anel);
+}
+
+.opcao[aria-checked='true'] {
+  border-color: var(--via-tinta);
+  box-shadow: inset 0 0 0 1px var(--via-tinta);
+}
+
+.opcao[aria-checked='true']:focus-visible {
+  box-shadow: inset 0 0 0 1px var(--via-tinta), var(--via-anel);
+}
+
+.marca {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  margin-top: 2px;
+  border: 1.5px solid var(--via-borda-campo);
+  border-radius: 50%;
+}
+
+.opcao[aria-checked='true'] .marca {
+  border-color: var(--via-tinta);
+}
+
+.opcao[aria-checked='true'] .marca::after {
+  content: '';
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--via-tinta);
+}
+
+.titulo {
+  display: block;
+  font-size: var(--via-fs-corpo);
+  font-weight: var(--via-peso-forte);
+  line-height: var(--via-lh-cartao);
+}
+
+.dica {
+  display: block;
+  color: var(--via-tinta-2);
+  font-size: var(--via-fs-apoio);
+  line-height: var(--via-lh-corpo);
+}

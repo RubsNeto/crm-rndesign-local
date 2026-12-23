@@ -1,0 +1,108 @@
+/* A barra dos contatos marcados: presa no pé da tela enquanto a lista rola. Fica no meio,
+   longe do canto da assistente, e sai quando nada está marcado. */
+.barra {
+  position: sticky;
+  bottom: 24px;
+  z-index: var(--via-z-sticky);
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  width: max-content;
+  max-width: 100%;
+  margin: 16px auto 0;
+  padding: 8px 8px 8px 20px;
+  border-radius: var(--via-r-pilula);
+  background: var(--via-branco);
+  box-shadow: var(--via-sombra-flutuante);
+  animation: sobe var(--via-t-revelar) var(--via-ease-snap) backwards;
+}
+
+.quantos {
+  color: var(--via-tinta);
+  font-size: var(--via-fs-apoio);
+  font-variant-numeric: tabular-nums;
+  font-weight: var(--via-peso-medio);
+  white-space: nowrap;
+}
+
+.divisor {
+  flex: none;
+  width: 1px;
+  height: 20px;
+  margin: 0 8px;
+  background: var(--via-linha);
+}
+
+/* A lista de tags do botão "Tag": ponto da cor e nome em navy, como nas linhas. */
+.tags {
+  display: grid;
+  gap: 2px;
+  max-height: 260px;
+  overflow-y: auto;
+}
+
+.tag {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 36px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: var(--via-r-mini);
+  background: none;
+  color: var(--via-tinta);
+  font: inherit;
+  font-size: var(--via-fs-apoio);
+  text-align: left;
+  cursor: pointer;
+}
+
+.tag:hover:not(:disabled) {
+  background: var(--via-canvas);
+}
+
+.tag:focus-visible {
+  outline: none;
+  box-shadow: var(--via-anel-dentro);
+}
+
+.tag:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.ponto {
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+.nome {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.semTags {
+  display: grid;
+  justify-items: start;
+  gap: 12px;
+  padding: 8px;
+  color: var(--via-tinta-2);
+  font-size: var(--via-fs-apoio);
+}
+
+@keyframes sobe {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .barra {
+    animation: none;
+  }
+}

@@ -1,0 +1,82 @@
+/* O cabeçalho das telas internas. Título no papel "destaque", contexto em metadado,
+   ações à direita e a barra de filtros embaixo, tudo alinhado à esquerda da calha. */
+
+.cabecalho {
+  display: grid;
+  gap: var(--via-esp-5);
+  min-width: 0;
+  margin-bottom: var(--via-cabecalho-folga, 0);
+}
+
+.linha {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: var(--via-cabecalho-alinha, center);
+  justify-content: space-between;
+  gap: var(--via-esp-3) var(--via-esp-4);
+  min-width: 0;
+}
+
+.titulos {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--via-esp-1) var(--via-esp-3);
+  min-width: 0;
+}
+
+/* O rótulo do grupo, quando a edição usa: na linha de cima, sozinho. */
+.eyebrow {
+  flex: 1 0 100%;
+  margin-bottom: var(--via-esp-1);
+}
+
+.titulo {
+  margin: 0;
+  color: var(--via-tinta);
+  font-size: var(--via-fs-tela, var(--via-fs-destaque));
+  font-weight: var(--via-peso-tela, var(--via-peso-forte));
+  letter-spacing: var(--via-ls-tela, var(--via-ls-destaque));
+  line-height: var(--via-lh-tela, var(--via-lh-titulo));
+}
+
+.resumo {
+  flex-basis: var(--via-resumo-base, auto);
+  margin: 0;
+  color: var(--via-tinta-3);
+  font-size: var(--via-fs-apoio);
+  font-variant-numeric: tabular-nums;
+}
+
+.acoes {
+  display: flex;
+  max-width: 100%;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  flex: none;
+  align-items: center;
+  gap: var(--via-esp-2);
+  margin-left: auto;
+}
+
+.ferramentas {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--via-esp-3);
+  min-width: 0;
+}
+
+/* No celular o contexto sai do cabeçalho: o título e as ações cabem numa linha só. */
+@media (max-width: 639px) {
+  .acoes {
+    --via-botao-lado: 12px;
+  }
+
+  .resumo {
+    display: none;
+  }
+}
+
+.titulos .titulo { font-weight: 650; letter-spacing: -.05em; line-height: 1.12; }
+.ferramentas :is(input[type=search],button[role=combobox]) { border-radius: 999px; }
