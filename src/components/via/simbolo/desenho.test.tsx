@@ -7,27 +7,28 @@ import { describe, expect, it } from "vitest";
 import { LETRAS, LUGAR_DAS_LETRAS, TRACO_PEQUENO } from "./desenho";
 import { Simbolo, desenhoDoSimbolo } from "./Simbolo";
 
-// O ícone do kit oficial da marca, a fonte do desenho.
-const iconeDoKit = readFileSync(resolve(__dirname, "../../../../public/pwa-icon.svg"), "utf8");
+// O ícone do kit oficial da marca, a fonte do VIA.
+const iconeDoKit = readFileSync(resolve(__dirname, "../../../../public/brand/icon.svg"), "utf8");
 
 /** As formas da marca no símbolo. O que o símbolo faz com elas está em Simbolo.test.tsx. */
-describe("o desenho da RN Design no símbolo", () => {
-  it("o símbolo RN é o do kit oficial, sem mudar um número", () => {
-    const doKit = [...iconeDoKit.matchAll(/<path [^>]*? d="([^"]+)"/g)].map((m) => m[1]);
-    expect(doKit).toHaveLength(9);
+describe("o desenho da Viver de IA no símbolo", () => {
+  it("o VIA é o do kit oficial, sem mudar um número", () => {
+    const doKit = [...iconeDoKit.matchAll(/<path d="([^"]+)"/g)].map((m) => m[1]);
+    expect(doKit).toHaveLength(3);
     expect(LETRAS).toEqual(doKit);
   });
 
   it("fica no meio do quadrado, com 68% da largura (o protótipo aprovado)", () => {
     const [tx, ty, k] = (LUGAR_DAS_LETRAS.match(/-?[\d.]+/g) ?? []).map(Number);
-    const centroX = tx + (k * 384) / 2;
-    const centroY = ty + (k * 384) / 2;
+    // A caixa do VIA no kit: 107,083 x 57,064.
+    const centroX = tx + (k * 107.083) / 2;
+    const centroY = ty + (k * 57.064) / 2;
     expect(Math.abs(centroX - 50)).toBeLessThan(0.5);
     expect(Math.abs(centroY - 50)).toBeLessThan(0.6);
-    expect((k * 384) / 100).toBeCloseTo(0.68, 2);
+    expect((k * 107.083) / 100).toBeCloseTo(0.68, 2);
   });
 
-  it("de 40 px para cima é o símbolo RN e abaixo fica a estrela (com folga para o lado medido na tela)", () => {
+  it("de 40 px para cima é o VIA; abaixo, o V (com folga para o lado medido na tela)", () => {
     for (const [tamanho, desenho] of [
       [20, "traco"],
       [28, "traco"],
@@ -62,7 +63,7 @@ describe("o desenho da RN Design no símbolo", () => {
     [20, "12"],
     [28, "11"],
     [36, "10"],
-  ])("a estrela tem traço mais grosso nos tamanhos pequenos (%i px → %s)", (tamanho, espessura) => {
+  ])("o V tem traço mais grosso nos tamanhos pequenos (%i px → %s)", (tamanho, espessura) => {
     const { container } = render(<Simbolo tamanho={tamanho} />);
     expect(container.querySelector("[data-marca='letras']")).toHaveAttribute("stroke-width", espessura);
   });

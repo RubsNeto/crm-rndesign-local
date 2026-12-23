@@ -138,11 +138,3 @@
     transition: none;
   }
 }
-
-.grupo .tituloDoGrupo { color: var(--via-tinta); font-size: 17px; letter-spacing: -.035em; }
-.grupo .icone { display: grid; place-items: center; width: 42px; height: 42px; border-radius: 50%; background: var(--rn-commerce-icon-background); color: var(--via-ciano-forte); }
-.grupo .titulo { font-size: 15px; font-weight: 650; letter-spacing: -.03em; }
-@media (hover:hover) and (prefers-reduced-motion:no-preference) {
-  .celula { transition: transform 380ms var(--rn-commerce-spring); }
-  .celula:hover { transform: translateY(-3px); }
-}

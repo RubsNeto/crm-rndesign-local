@@ -1,23 +1,39 @@
-/** As nove peças do símbolo RN de public/pwa-icon.svg, na grade de 384 unidades. */
+/**
+ * O desenho da marca no símbolo da assistente: é só isto que muda de uma marca para a outra. O que
+ * o símbolo faz (os cinco estados, as trocas, o traço que escreve) fica em Simbolo.tsx.
+ *
+ * Aqui, o "Traço VIA": as letras do logo da Viver de IA.
+ */
+
+/**
+ * As letras, cheias, sem traço, como no logo: os três caminhos do VIA do kit oficial
+ * (public/brand/icon.svg, 107 x 57), sem mudar um número.
+ */
 export const LETRAS: readonly string[] = [
-  "M207.18 0.562 173.474 34.268 172.581 37.839 178.384 43.641 185.384 51.641 217.161 83.419 220.48 82.589 221.471 4.279 218.803 2.499Z",
-  "M77.105 38.567 67.525 45.273 67.525 95.783 68.217 96.475 134.475 96.475 134.475 93.217 80.732 39.474Z",
-  "M288.217 67.525 287.519 68.223 286.525 106.007 286.525 133.783 288.142 135.399 290.716 134.541 343.569 81.689 345.388 78.051 337.733 67.525Z",
-  "M217.962 124.606 216.311 125.431 194.311 147.431 189.896 149.639 165.839 125.581 162.514 126.413 161.511 162.511 125.525 163.511 125.525 166.803 132.384 174.641 143.385 185.643 149.715 193.027 125.525 217.217 125.525 220.503 162.511 222.502 163.511 258.475 166.783 258.475 189.732 235.526 194.161 234.419 202.384 242.641 209.384 250.641 216.259 257.516 220.492 258.363 221.489 221.489 257.587 220.486 258.419 217.161 235.526 194.268 234.419 189.839 257.526 166.732 258.389 163.281 256.869 162.522 220.475 161.511 220.475 126.281Z",
-  "M3.396 162.525 1.516 169.105 0.553 176.81 34.268 210.526 37.839 211.419 82.526 166.732 83.335 163.497 60.989 162.525Z",
-  "M346.131 172.574 340.354 177.388 300.525 217.217 300.525 220.488 340.007 221.475 379.645 221.475 381.485 216.874 382.453 207.195 376.616 201.359 369.616 193.359 349.732 173.474Z",
-  "M94.142 248.601 87.359 255.384 79.359 262.384 39.484 302.259 38.557 306.89 44.29 315.488 65.012 316.475 94.783 316.475 96.475 314.783 96.475 249.378Z",
-  "M248.525 287.525 248.525 289.783 268.384 309.641 275.384 317.641 302.268 344.526 305.895 345.433 315.48 338.723 316.473 289.119 315.676 287.525Z",
-  "M164.081 299.661 162.525 301.217 162.525 379.719 165.179 381.488 176.801 382.457 194.635 364.622 209.556 350.696 211.384 346.126 180.621 315.364 168.665 302.411Z"
+  "M38.0481 55.3379C40.3349 58.5668 45.4855 56.9708 45.4855 52.9847V0H39.7634V47.6923L7.26745 0H0L37.9946 55.2606L38.0481 55.3379Z",
+  "M56.4495 0.0577621V57.006H50.633L50.633 0.0577624L56.4495 0.0577621Z",
+  "M69.0345 1.72585C66.7476 -1.50304 61.597 0.0929339 61.597 4.07898V57.0637H67.3191V9.3714L99.8151 57.0637H107.083L69.0879 1.80309L69.0345 1.72585Z",
 ];
 
-export const LUGAR_DAS_LETRAS = "translate(16 16) scale(0.1770833)";
+/** Onde as letras ficam no quadrado de 100: 68% da largura, no centro. */
+export const LUGAR_DAS_LETRAS = "translate(16 32.4) scale(0.634)";
 
-// O carregamento acende o centro e percorre as oito peças ao redor dele.
-export const MEIO_DAS_LETRAS = "M192 192L192 40L309 89L344 192L295 309L192 344L75 295L40 192L89 75L192 40";
-export const ESPESSURA_DO_MEIO = 144;
+/**
+ * O traço do carregando, nas medidas do logo: um caminho só, pelo meio das letras, na ordem
+ * de escrever (V, I, A). As passagens de uma letra para a outra caem fora delas, e o recorte
+ * as esconde. Com um caminho só, o tracejado anda igual em todo navegador.
+ */
+export const MEIO_DAS_LETRAS = "M3.6 0L42.6 53.6L42.6 0L53.5 0L53.5 57.1L64.5 57.1L64.5 3.5L103.5 57.1";
 
-export const TRACO_PEQUENO: { abaixoDe: number; d: string } | null = {
-  abaixoDe: 40,
-  d: "M50 34L62 23L62 38L77 38L66 50L77 62L62 62L62 77L50 66L38 77L38 62L23 62L34 50L23 38L38 38L38 23Z",
-};
+/**
+ * A espessura desse traço, nas medidas do logo. O ponto do VIA mais longe do meio (a ponta de
+ * baixo do V e o alto do A) fica a 4,71 dele: com 10 (raio 5), o traço cobre tudo, e o recorte
+ * segura o que sobra.
+ */
+export const ESPESSURA_DO_MEIO = 10;
+
+/**
+ * Abaixo deste lado (px) o VIA não se lê, e o desenho é um traço só: o V, 1º do logo (viewBox
+ * 0 0 100 100). Com null, as letras valem em todo tamanho.
+ */
+export const TRACO_PEQUENO: { abaixoDe: number; d: string } | null = { abaixoDe: 40, d: "M35 29L63 71L63 29" };

@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { previaLocal } from "@/lib/instalacao";
 import { emailDeLogin } from "../../../supabase/functions/_shared/acesso-master";
 
 /** Entrar: a senha de quem já tem conta. Conta antiga pode ter 6 caracteres, então o Entrar não pede mais. */
@@ -59,11 +60,13 @@ export const esquemaEmailLogin = z.preprocess(
   z.string().trim().email({ message: ERRO_EMAIL_FORMATO }).max(255, { message: ERRO_EMAIL_FORMATO }),
 );
 
+const minimoLogin = previaLocal ? 5 : SENHA_MINIMA;
+
 export const esquemaEntrar = z.object({
   email: esquemaEmailLogin,
   password: z
     .string()
-    .min(SENHA_MINIMA, { message: `A senha tem pelo menos ${SENHA_MINIMA} caracteres. Confira e tente de novo.` })
+    .min(minimoLogin, { message: `A senha tem pelo menos ${minimoLogin} caracteres. Confira e tente de novo.` })
     .max(SENHA_MAXIMA, { message: `A senha tem no máximo ${SENHA_MAXIMA} caracteres. Confira e tente de novo.` }),
 });
 

@@ -1,4 +1,3 @@
-import { Users, MessagesSquare, BriefcaseBusiness, Wallet } from "lucide-react";
 import { useId, useRef, useState, type KeyboardEvent } from "react";
 import { CANAL } from "@/lib/marca";
 import { METRICAS, resumir, variacao, type MetricaId, type ReportData } from "@/lib/painel";
@@ -45,10 +44,8 @@ export function QuadroDeEvolucao({ data }: { data: ReportData }) {
       <div role="tablist" aria-label="Métrica do gráfico" className={s.abas} onKeyDown={aoTeclar}>
         {METRICAS.map((m) => {
           const serie = data.series[m];
-          const Icone = m === "leads" ? Users : m === "receita" ? Wallet : m === "conversas" ? MessagesSquare : BriefcaseBusiness;
           return (
             <Indicador
-              icone={<Icone size={18} strokeWidth={1.65} aria-hidden />}
               key={m}
               ref={(no) => {
                 abas.current[m] = no;

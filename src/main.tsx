@@ -1,12 +1,8 @@
 import { createRoot } from "react-dom/client";
-import "./rn/tokens/rn.css";
-import "./rn/styles/rn-base.css";
-import "./rn/styles/rn-commerce.css";
 import "./index.css";
 import "./styles/jornada.css";
 // Por último: o que é da marca vence as duas folhas de cima.
 import "./styles/marca.css";
-import "./styles/rn-crm.css";
 import App from "./App.tsx";
 import { instalarRenovacaoDeSessaoNasFunctions } from "./integrations/supabase/functionRetry401";
 import { instalacao } from "./lib/instalacao";

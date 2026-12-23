@@ -1,6 +1,6 @@
-# Flow CRM · RN Design
+# Flow CRM · Visual original
 
-Demonstração local do CRM com a interface RN Design, dados fictícios e banco Supabase no Docker.
+Demonstração local do CRM com a interface original da Viver de IA, dados fictícios e banco Supabase no Docker.
 
 ## Primeira execução
 
@@ -34,7 +34,7 @@ O banco de demonstração usa o projeto Supabase `rn-crm-local` no Docker. O cad
 
 | Pasta | O que tem |
 |---|---|
-| `src/rn`, `src/styles/rn-crm.css` | identidade visual e componentes RN Commerce |
+| `src/components/via`, `src/styles/jornada.css` | componentes e estilos originais |
 | `src/pages`, `src/components` | as telas |
 | `src/hooks`, `src/lib` | os dados e as regras das telas |
 | `supabase/functions` | o que roda no servidor: IA, canais, campanhas, integrações |

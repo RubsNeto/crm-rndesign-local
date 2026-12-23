@@ -13,7 +13,7 @@ import { Avatar, BotaoIcone } from "@/components/via";
 import { MenuDaConta } from "./MenuDaConta";
 import { useModeloDoCRM } from "@/hooks/useModeloDoCRM";
 import { alvoDoMenu } from "@/lib/assistente/roteiro";
-import { CANAL } from "@/lib/marca";
+import { CANAL, MARCA } from "@/lib/marca";
 import { areaDoCaminho, menuDaEmpresa, nomeDaEmpresa, type Area } from "./areas";
 import s from "./Casca.module.css";
 
@@ -151,7 +151,7 @@ export function MenuLateral() {
       <div className={s.ladoTopo}>
         {recolhido ? (
           <span className={s.monograma} aria-hidden="true">
-            <img src="/rn-icon.png" alt="" width={30} height={30} />
+            {MARCA.charAt(0)}
           </span>
         ) : (
           <Marca className={s.marca} testId="menu-marca" produto="Flow CRM" />
@@ -161,6 +161,7 @@ export function MenuLateral() {
             rotulo={recolhido ? "Abrir o menu" : "Recolher o menu"}
             variante="discreto"
             tamanho="compacto"
+            sobrePalco={!MENU_CLARO}
             semDica
             icone={recolhido ? <PanelLeftOpen size={18} strokeWidth={1.5} /> : <PanelLeftClose size={18} strokeWidth={1.5} />}
             aria-expanded={!recolhido}

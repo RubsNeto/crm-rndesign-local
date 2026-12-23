@@ -280,6 +280,3 @@
     transition: none;
   }
 }
-
-.caixa { border-radius: 16px; background-color: #fff; }
-.caixa:focus-within { border-color: var(--via-ciano-forte); box-shadow: 0 0 0 3px #47abe124; }

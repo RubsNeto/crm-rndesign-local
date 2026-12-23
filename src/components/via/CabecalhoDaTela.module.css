@@ -50,9 +50,6 @@
 
 .acoes {
   display: flex;
-  max-width: 100%;
-  flex-wrap: wrap;
-  justify-content: flex-end;
   flex: none;
   align-items: center;
   gap: var(--via-esp-2);
@@ -69,14 +66,7 @@
 
 /* No celular o contexto sai do cabeçalho: o título e as ações cabem numa linha só. */
 @media (max-width: 639px) {
-  .acoes {
-    --via-botao-lado: 12px;
-  }
-
   .resumo {
     display: none;
   }
 }
-
-.titulos .titulo { font-weight: 650; letter-spacing: -.05em; line-height: 1.12; }
-.ferramentas :is(input[type=search],button[role=combobox]) { border-radius: 999px; }

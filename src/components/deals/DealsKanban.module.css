@@ -2,7 +2,6 @@
    rola sozinha por dentro, e o topo dela (nome, números e o "+") fica parado. */
 
 .quadro {
-  position: relative;
   display: flex;
   gap: 16px;
   min-width: 0;
@@ -17,17 +16,14 @@
   display: flex;
   flex: none;
   flex-direction: column;
-  width: clamp(15rem, calc(25% - 12px), 18rem);
+  width: 18rem;
   min-height: 0;
-  border-radius: 25px;
-  padding: 10px;
-  background: rgba(255,255,255,.54);
-  border: 1px solid rgba(255,255,255,.8);
+  border-radius: var(--via-r-controle, 10px);
   transition: background-color var(--via-tr-estado);
 }
 
 .coluna[data-sobre] {
-  background: #d7edfc;
+  background: var(--via-canvas);
 }
 
 .topo {
@@ -105,8 +101,7 @@
 .vazia {
   padding: 16px;
   border: 1px dashed var(--via-linha-forte);
-  border-radius: 16px;
-  background: #ffffff80;
+  border-radius: var(--via-r-controle, 10px);
   color: var(--via-tinta-3);
   font-size: var(--via-fs-meta);
   text-align: center;
@@ -155,9 +150,3 @@
     transition: none;
   }
 }
-
-.coluna .nome { font-weight: 650; letter-spacing: -.025em; }
-.coluna .topo { padding: 3px 2px 8px 6px; }
-.coluna .cartoes { gap: 12px; }
-.coluna .numero { font-variant-numeric: tabular-nums; }
-.coluna .ponto { width: 9px; height: 9px; border-radius: 50%; }

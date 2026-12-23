@@ -117,7 +117,3 @@
     transition: none;
   }
 }
-
-.grupo { background: rgba(226,235,243,.82); padding: 4px; }
-.grupo .trilho { top: 4px; bottom: 4px; box-shadow: var(--rn-commerce-pill-shadow); }
-.grupo .opcao { font-weight: 550; letter-spacing: -.02em; }

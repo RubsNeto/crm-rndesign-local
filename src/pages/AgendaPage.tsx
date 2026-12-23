@@ -243,7 +243,7 @@ export default function AgendaPage() {
             acoes={
               <>
                 <BotaoLink to="/settings/agenda" variante="discreto" icone={<Settings2 size={18} strokeWidth={1.75} />}>
-                  Configurar<span className="max-sm:sr-only"> agenda</span>
+                  Configurar agenda
                 </BotaoLink>
                 <Botao icone={<Plus size={18} strokeWidth={1.75} />} onClick={() => abrirJanela(null)} data-testid="agenda-new">
                   Nova reunião
@@ -251,13 +251,13 @@ export default function AgendaPage() {
               </>
             }
           >
-            <div className="flex w-full items-center gap-2 sm:w-auto">
+            <div className="flex flex-wrap items-center gap-2">
               <BotaoIcone
                 rotulo="Semana anterior"
                 icone={<ChevronLeft size={20} strokeWidth={1.5} />}
                 onClick={() => irPara(somarDias(segunda, -7))}
               />
-              <span className="min-w-0 flex-1 text-center text-sm sm:min-w-[9.5rem] font-medium tabular-nums" style={TINTA} aria-live="polite" data-testid="agenda-week">
+              <span className="min-w-[9.5rem] text-center text-sm font-medium tabular-nums" style={TINTA} aria-live="polite" data-testid="agenda-week">
                 {rotulo}
               </span>
               <BotaoIcone

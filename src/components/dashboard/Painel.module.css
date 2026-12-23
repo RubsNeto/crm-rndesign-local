@@ -8,51 +8,88 @@
 /* ---------- o quadro ---------- */
 
 .quadro {
-  display: grid;
-  gap: var(--rn-commerce-layout-gap);
+  background: var(--via-white);
+  border-radius: var(--via-r-card, 20px);
+  box-shadow: var(--via-sombra-card);
+  overflow: hidden;
 }
+
+/* ---------- os indicadores (abas do gráfico) ---------- */
+
 .abas {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: clamp(10px, 1.3vw, 20px);
+  border-bottom: 1px solid var(--via-linha);
 }
+
 .aba {
   position: relative;
   display: flex;
   flex-direction: column;
   align-items: stretch;
-  gap: 6px;
+  gap: 4px;
   min-width: 0;
-  padding: var(--rn-commerce-card-padding);
-  border: 1px solid var(--rn-commerce-border);
-  border-radius: var(--via-r-card);
-  background: var(--rn-commerce-surface);
-  box-shadow: var(--via-sombra-card);
+  padding: 18px 20px 14px;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
   text-align: left;
   cursor: pointer;
-  transition: transform 380ms var(--rn-commerce-spring), box-shadow .3s, background .3s;
+  transition: background-color var(--via-t-fast);
 }
-.aba[aria-selected=true] {
-  background: var(--via-navy);
-  box-shadow: 0 13px 28px -15px #0a254070;
-  --via-text-primary: white;
-  --via-text-muted: #d4e5f1;
-  --via-success: #83efc0;
-  --via-danger: #ffb6a9;
-  --via-ciano-forte: #76dcff;
+
+/* Divisória sem mexer na largura: uma sombra de 1px por dentro. */
+.aba + .aba {
+  box-shadow: inset 1px 0 0 var(--via-linha);
 }
-.aba:focus-visible { outline: 3px solid var(--via-ciano-forte); outline-offset: 3px; }
-@media (hover:hover) and (prefers-reduced-motion:no-preference) {
-  .aba:hover { transform: translateY(-3px); }
+
+.aba:hover {
+  background: var(--via-canvas);
 }
-.rotulo { display: flex; align-items: center; gap: 8px; color: var(--via-text-muted); font-size: .81rem; font-weight: 540; }
-.rotulo svg { flex: none; color: var(--via-ciano-forte); }
+
+.aba:focus-visible {
+  outline: 2px solid var(--via-ciano-forte);
+  outline-offset: -3px;
+  border-radius: 12px;
+}
+
+/* O indicador da aba escolhida, colado no gráfico. */
+/* Nasce do meio para as pontas quando a aba é escolhida. */
+.aba::after {
+  content: "";
+  position: absolute;
+  left: 20px;
+  right: 20px;
+  bottom: -1px;
+  height: 2px;
+  border-radius: 2px 2px 0 0;
+  background: var(--via-ciano-forte);
+  transform: scaleX(0);
+  transition: transform 380ms var(--via-ease-snap);
+}
+
+.aba[aria-selected="true"]::after {
+  transform: scaleX(1);
+}
+
+.rotulo {
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 500;
+  color: var(--via-text-muted);
+}
+
+.aba[aria-selected="true"] .rotulo {
+  color: var(--via-text-primary);
+}
+
 /* Número grande: algarismos proporcionais (tabular só em coluna). */
 .valor {
-  font-size: clamp(24px,2.35vw,37px);
-  line-height: 1.2;
+  font-size: 28px;
+  line-height: 34px;
   font-weight: 600;
-  letter-spacing: -0.05em;
+  letter-spacing: -0.02em;
   color: var(--via-text-primary);
   white-space: nowrap;
   overflow: hidden;
@@ -136,11 +173,7 @@
 /* ---------- o gráfico ---------- */
 
 .painel {
-  background: var(--rn-commerce-surface);
-  border-radius: var(--via-r-card);
-  box-shadow: var(--via-sombra-card);
-  min-width: 0;
-  padding: var(--rn-commerce-card-padding);
+  padding: 20px 20px 12px;
 }
 
 .cabecalho {
@@ -199,8 +232,8 @@
 }
 
 .semGraficoValor {
-  font-size: clamp(24px,2.35vw,37px);
-  line-height: 1.2;
+  font-size: 28px;
+  line-height: 34px;
   font-weight: 600;
   color: var(--via-text-primary);
 }
@@ -415,6 +448,28 @@
     padding: 14px 14px 12px;
   }
 
+  /* o traço da aba escolhida acompanha o respiro menor do celular */
+  .aba::after {
+    left: 14px;
+    right: 14px;
+  }
+
+  .aba + .aba {
+    box-shadow: none;
+  }
+
+  .aba:nth-child(2) {
+    box-shadow: inset 1px 0 0 var(--via-linha);
+  }
+
+  .aba:nth-child(3) {
+    box-shadow: inset 0 1px 0 var(--via-linha);
+  }
+
+  .aba:nth-child(4) {
+    box-shadow: inset 1px 0 0 var(--via-linha), inset 0 1px 0 var(--via-linha);
+  }
+
   .valor {
     font-size: 22px;
     line-height: 28px;
@@ -447,7 +502,6 @@
 /* Sem height: 100%: no grid o cartão já estica até a linha; fora dele, cresce só o
    que o conteúdo pede (o do SLA, sozinho no fim, não toma a tela). */
 .cartao {
-  min-width: 0;
   display: flex;
   flex-direction: column;
   padding: 24px;
@@ -518,9 +572,9 @@
   color: var(--via-tinta-3);
   font-size: 0.6875rem;
   font-weight: 600;
-  letter-spacing: 0.025em;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
-  white-space: normal;
+  white-space: nowrap;
 }
 
 .cartao :global(td) {
@@ -530,20 +584,4 @@
 
 .cartao :global(tr) {
   border-color: var(--via-linha);
-}
-
-.quadro .titulo, .cartao .cartaoTitulo { font-size: 1rem; font-weight: 650; letter-spacing: -.035em; }
-.quadro .aba { border-radius: var(--via-r-card); }
-
-@media (max-width:1100px) {
-  .quadro .abas { grid-template-columns: repeat(2,minmax(0,1fr)); }
-  .quadro .aba { box-shadow: var(--via-sombra-card); padding: 15px; }
-}
-@media (max-width:540px) {
-  .cartao { padding: 18px 15px; }
-  .quadro .rotulo { font-size: .73rem; line-height: 1.25; gap: 6px; }
-  .quadro .aba { padding: 13px; border-radius: 20px; }
-  .quadro .valor { font-size: 23px; }
-  .quadro .painel { padding-inline: 14px; }
-  .quadro .grafico { height: 205px; }
 }

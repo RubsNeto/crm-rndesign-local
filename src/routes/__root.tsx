@@ -1,5 +1,5 @@
 import { createRootRoute, HeadContent, Scripts } from "@tanstack/react-router";
-import { CANAL, DA_MARCA, IMAGEM_DO_LINK, MARCA } from "../lib/marca";
+import { CANAL, DA_MARCA, IMAGEM_DO_LINK, MARCA } from "../../supabase/functions/_shared/marca";
 
 const TITULO = `Flow CRM | ${MARCA}`;
 const DESCRICAO = `CRM ${DA_MARCA} para gestão de leads, negócios, atividades e automações.`;
@@ -65,16 +65,23 @@ export const Route = createRootRoute({
       { name: "twitter:image", content: IMAGEM },
       { name: "twitter:image:alt", content: IMAGEM_DO_LINK },
       // PWA
-      { name: "theme-color", content: "#0A2540" },
+      { name: "theme-color", content: "#0A1F3B" },
       { name: "mobile-web-app-capable", content: "yes" },
       { name: "apple-mobile-web-app-capable", content: "yes" },
       { name: "apple-mobile-web-app-status-bar-style", content: "black-translucent" },
       { name: "apple-mobile-web-app-title", content: "Flow CRM" },
     ],
     links: [
-      { rel: "icon", type: "image/png", href: "/rn-icon.png?v=5" },
+      { rel: "preconnect", href: "https://fonts.googleapis.com" },
+      { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "" as const },
+      {
+        rel: "stylesheet",
+        href: "https://fonts.googleapis.com/css2?family=Geist:wght@100..900&family=Geist+Mono:wght@100..900&display=swap",
+      },
+      // O "?v=4" acompanha a versão do cache do sw.js: o navegador busca o ícone novo.
+      { rel: "icon", type: "image/x-icon", href: "/favicon.ico?v=4" },
       { rel: "manifest", href: "/manifest.webmanifest" },
-      { rel: "apple-touch-icon", href: "/rn-icon.png?v=5" },
+      { rel: "apple-touch-icon", href: "/apple-touch-icon.png?v=4" },
     ],
     styles: [{ children: AVISO }],
     scripts: [{ children: RECARREGA_SE_FALTAR }],

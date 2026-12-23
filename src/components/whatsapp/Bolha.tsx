@@ -119,12 +119,12 @@ function Fala({ mensagem, falha, aoReportar }: { mensagem: Mensagem; falha: Reac
           </button>
         )}
         <div
-          className="max-w-[75%] space-y-1 rounded-[20px] px-4 py-3"
+          className="max-w-[75%] space-y-1 rounded-2xl px-3 py-2"
           // A bolha é um alvo do cursor da assistente (a resposta errada marcada com "Foi isto?").
           data-assistente-alvo={alvoDaMensagem(mensagem.id)}
           style={nossa
             ? { background: "var(--via-navy)", color: "var(--via-white)" }
-            : { background: "var(--via-ciano-nevoa)", color: "var(--via-text-primary)" }}
+            : { background: "var(--via-surface)", color: "var(--via-text-primary)" }}
         >
           {origem && (
             <p className="flex items-center gap-1 text-xs font-medium" style={suave}>

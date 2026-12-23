@@ -471,7 +471,7 @@ function ConversaoPorCanal({ conversao }: { conversao: NonNullable<ReturnType<ty
   if (conversao.byChannel.length === 0) return <SemDados>Sem conversas no período.</SemDados>;
   const borda = { borderColor: "var(--via-border)" };
   return (
-    <div className="space-y-2 overflow-x-auto">
+    <div className="space-y-2">
       {conversao.bestChannel && (
         <p className="text-xs" style={{ color: "var(--via-text-body)" }}>
           Melhor conversão: <strong>{channelMeta(conversao.bestChannel).label}</strong>

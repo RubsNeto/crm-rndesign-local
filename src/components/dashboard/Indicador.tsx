@@ -13,7 +13,6 @@ const DIRECAO = { subiu: "subiu", caiu: "caiu", igual: "ficou igual" } as const;
 export interface IndicadorProps {
   id: string;
   rotulo: string;
-  icone?: React.ReactNode;
   /** O número já formatado (curto). */
   valor: string;
   /** O número exato, quando o curto esconde algo ("R$ 1,2 mi" → "R$ 1.234.567,89"). */
@@ -47,7 +46,7 @@ export interface IndicadorProps {
  * linha pequena de tendência.
  */
 export const Indicador = forwardRef<HTMLButtonElement, IndicadorProps>(function Indicador(
-  { id, rotulo, icone, valor, valorExato, numero, formatar, variacao, contra, semBase, detalhe, semValor, tendencia, selecionado, onSelecionar, idDoPainel, testId },
+  { id, rotulo, valor, valorExato, numero, formatar, variacao, contra, semBase, detalhe, semValor, tendencia, selecionado, onSelecionar, idDoPainel, testId },
   ref,
 ) {
   const Seta = variacao ? SETA[variacao.direcao] : null;
@@ -67,7 +66,7 @@ export const Indicador = forwardRef<HTMLButtonElement, IndicadorProps>(function 
     >
       {/* Os espaços entre as partes não aparecem (são itens de um flex), mas separam as
           palavras no nome da aba que o leitor de tela lê. */}
-      <span className={s.rotulo}>{icone}{rotulo}</span>{" "}
+      <span className={s.rotulo}>{rotulo}</span>{" "}
       {zerado ? (
         // O zero vai só para o leitor de tela; à vista, o que falta para o número aparecer.
         <span className={s.semValor} data-testid={testId ? `${testId}-sem-valor` : undefined}>

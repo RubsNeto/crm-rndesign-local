@@ -200,7 +200,6 @@ export function ChannelAccountsPanel() {
           <div className={s.botoes}>
             {/* O administrador pergunta aos provedores; os outros só releem o que já se sabe. */}
             <BotaoIcone
-              alinharDica="fim"
               rotulo={isAdmin && ativas.length > 0 ? "Testar as conexões agora" : "Atualizar contas"}
               variante="contorno"
               tamanho="compacto"

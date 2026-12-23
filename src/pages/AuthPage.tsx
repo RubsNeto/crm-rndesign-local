@@ -1,8 +1,6 @@
-import { previaLocal } from "@/lib/instalacao";
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useAuth } from "@/hooks/useAuth";
-import { AcessoLocal } from "@/components/auth/AcessoLocal";
 import { AuthLayout } from "@/components/auth/AuthLayout";
 
 export default function AuthPage() {
@@ -21,8 +19,6 @@ export default function AuthPage() {
     if (segurando || !user || !profileSettled) return;
     navigate(isApproved ? "/" : "/pending-approval", { replace: true });
   }, [segurando, user, profileSettled, isApproved, navigate]);
-
-  if (previaLocal) return <AcessoLocal />;
 
   return <AuthLayout aoSegurar={setSegurando} />;
 }

@@ -53,8 +53,8 @@ describe("a página: o título e a prévia do link", () => {
   it("os ícones da aba e do iPhone levam a versão do cache do sw.js", () => {
     const versao = texto("public/sw.js").match(/const CACHE = "flowcrm-v(\d+)";/)?.[1];
     expect(versao).toBeTruthy();
-    expect(pagina.links).toContainEqual({ rel: "icon", type: "image/png", href: `/rn-icon.png?v=${versao}` });
-    expect(pagina.links).toContainEqual({ rel: "apple-touch-icon", href: `/rn-icon.png?v=${versao}` });
+    expect(pagina.links).toContainEqual({ rel: "icon", type: "image/x-icon", href: `/favicon.ico?v=${versao}` });
+    expect(pagina.links).toContainEqual({ rel: "apple-touch-icon", href: `/apple-touch-icon.png?v=${versao}` });
   });
 
   it("o pré-cache do sw.js busca na rede, sem o cache do navegador (a versão nova nasce com os ícones novos)", () => {
@@ -88,9 +88,14 @@ describe("os ícones", () => {
     expect(dados[25]).toBe(cor);
   });
 
-  it("o ícone vetorial usa a assinatura RN", () => {
+  it("o ícone vetorial é o desenho da marca em branco sobre o navy", () => {
+    const caminhos = (svg: string) => [...svg.matchAll(/<path [^>]*?d="([^"]+)"/g)].map((m) => m[1]);
     const svg = texto("public/pwa-icon.svg");
-    expect(svg).toContain('viewBox="0 0 384 384"');
+    const daMarca = CANAL === "subido" ? "public/brand/subido/subido-ai-reduzido-negativo.svg" : "public/brand/icon.svg";
+    expect(caminhos(svg)).toEqual(caminhos(texto(daMarca)));
+    expect(caminhos(svg).length).toBeGreaterThan(0);
+    expect(svg).toMatch(/<rect [^>]*fill="#0A1F3B"/);
+    expect(svg).toMatch(/fill="#FFFFFF"/);
     expect(svg).toContain(MARCA);
   });
 
@@ -101,13 +106,15 @@ describe("os ícones", () => {
 
   it("o manifest aponta os ícones e fala português", () => {
     const manifest = JSON.parse(texto("public/manifest.webmanifest"));
-    expect(manifest.name).toBe(TITULO);
+    expect(manifest.name).toBe(CANAL === "subido" ? "SUBIDO Flow CRM" : "VIA Flow CRM");
     expect(manifest.short_name).toBe("Flow CRM");
     expect(manifest.description).toBe(DESCRICAO);
     expect(manifest.lang).toBe("pt-BR");
     type Icone = { src: string; purpose: string; sizes: string };
     expect(manifest.icons.map((i: Icone) => [i.src, i.purpose])).toEqual([
-      ["/rn-icon.png", "any"],
+      ["/pwa-192.png", "any"],
+      ["/pwa-512.png", "any"],
+      ["/pwa-maskable-512.png", "maskable"],
       ["/pwa-icon.svg", "any"],
     ]);
     // O tamanho declarado é o do arquivo.

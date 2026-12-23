@@ -211,16 +211,3 @@
     transform: none;
   }
 }
-
-.botao[data-variante='contorno'] {
-  background: var(--rn-commerce-surface);
-  border-color: var(--rn-commerce-border);
-  box-shadow: var(--rn-commerce-pill-shadow);
-}
-@media (hover:hover) and (prefers-reduced-motion:no-preference) {
-  .botao { transition: background-color .2s, box-shadow .2s, transform 380ms var(--rn-commerce-spring); }
-  .botao:is([data-variante='principal'],[data-variante='contorno']):hover:not(:disabled,[aria-busy]) {
-    transform: translateY(-2px);
-    box-shadow: var(--rn-commerce-nav-shadow);
-  }
-}

@@ -15,12 +15,23 @@
 
 /* ---------- as medidas da plataforma ---------- */
 
+/* Dentro da plataforma: cantos de 10 px nos controles, linha fina no lugar da sombra
+   dos cartões e a sombra da ação principal só assentando. No `body` (e não na casca)
+   para chegar às janelas, menus e avisos, que abrem fora dela. O login e o onboarding
+   não têm a casca e seguem com as medidas da jornada. A pílula (selo, interruptor,
+   barra de progresso, número em círculo) continua redonda. */
+:global(body):has(.casca) {
+  --via-r-controle: 10px;
+  --via-r-icone: 10px;
+  --via-sombra-card: 0 0 0 1px var(--via-linha);
+  --via-sombra-acao: 0 1px 2px rgba(10, 31, 59, 0.18);
+}
+
 /* No computador, controles na medida de ferramenta (40), não de cadastro (48). */
 @media (min-width: 900px) {
   :global(body):has(.casca) {
-    --via-r-controle: var(--via-radius-md);
-    --via-controle: 44px;
-    --via-controle-campo: 44px;
+    --via-controle: 40px;
+    --via-controle-campo: 40px;
     --via-controle-principal: 44px;
     --via-controle-compacto: 34px;
     --via-fs-campo: 0.9375rem;
@@ -31,19 +42,19 @@
 
 .casca {
   --casca-topo: var(--via-topo);
-  --casca-menu: 252px;
+  --casca-menu: var(--via-sidebar);
   position: relative;
   display: grid;
   grid-template-columns: var(--casca-menu) minmax(0, 1fr);
   height: 100vh;
   height: 100dvh;
   overflow: hidden;
-  background: var(--rn-commerce-background);
+  background: linear-gradient(to right, var(--via-palco) var(--casca-menu), var(--via-branco) var(--casca-menu));
   color: var(--via-tinta);
 }
 
 .casca[data-recolhido] {
-  --casca-menu: 96px;
+  --casca-menu: 72px;
 }
 
 /* Recolher e abrir o menu desliza a coluna em vez de pular. */
@@ -84,7 +95,7 @@
      (WhatsApp, Email, Configurações) descontam `--casca-topo` (aqui 0) e o respiro
      antigo de 24: com 16, sobram 8 px e nada rola duas vezes. */
   .casca .conteudo {
-    padding: 30px 40px 84px;
+    padding: 16px 40px 84px;
   }
 }
 
@@ -154,16 +165,8 @@
   min-height: 0;
   padding: 16px 12px 12px;
   overflow: hidden;
-  background: var(--rn-commerce-surface);
-  color: var(--via-tinta);
-  border: 1px solid white;
-  margin: 16px 0 16px 16px;
-  border-radius: 32px;
-  box-shadow: var(--rn-commerce-surface-shadow);
-  --via-palco-linha: var(--rn-commerce-hairline);
-  --via-palco-tinta: var(--via-tinta);
-  --via-palco-tinta-2: var(--via-tinta-3);
-  --via-palco-superficie: var(--rn-commerce-chip);
+  background: var(--via-palco);
+  color: var(--via-palco-tinta);
 }
 
 .lado[data-recolhido] {
@@ -192,7 +195,28 @@
   display: block;
   width: auto;
   height: 21px;
-  color: var(--via-tinta);
+  /* a assinatura em branco sobre o navy */
+  filter: brightness(0) invert(1);
+}
+
+/* O botão de recolher só aparece com o cursor no menu (ou no foco por teclado):
+   em repouso, a marca fica sozinha no topo. */
+.ladoRecolher {
+  opacity: 0;
+  transition: opacity var(--via-tr-estado);
+}
+
+.lado:hover .ladoRecolher,
+.ladoRecolher:focus-within,
+.lado[data-recolhido] .ladoRecolher {
+  opacity: 1;
+}
+
+/* Tela de toque grande (tablet deitado) não tem hover: o botão fica sempre à vista. */
+@media (hover: none) {
+  .ladoRecolher {
+    opacity: 1;
+  }
 }
 
 .monograma {
@@ -239,14 +263,22 @@
   left: 0;
   width: var(--m-w);
   height: var(--m-h);
-  border-radius: 999px;
-  background: var(--via-navy);
-  box-shadow: var(--rn-commerce-active-shadow);
+  border-radius: var(--via-r-item);
+  background: var(--via-palco-superficie-forte);
   transform: translate(var(--m-x), var(--m-y));
   pointer-events: none;
 }
 
-
+.marcador::before {
+  content: "";
+  position: absolute;
+  top: 10px;
+  bottom: 10px;
+  left: -12px;
+  width: 3px;
+  border-radius: 0 3px 3px 0;
+  background: var(--via-ciano);
+}
 
 .marcador[data-pronto] {
   transition:
@@ -268,7 +300,7 @@
   margin: 0;
   padding: 0 12px;
   /* 62% de branco no navy dá cerca de 7:1 (com 42% eram 3,9:1, abaixo do mínimo). */
-  color: var(--via-tinta-3);
+  color: color-mix(in srgb, #ffffff 62%, transparent);
   font-size: 0.6875rem;
   font-weight: 600;
   line-height: 1.4;
@@ -296,11 +328,11 @@
   gap: 12px;
   width: 100%;
   z-index: 1;
-  height: 39px;
-  padding: 0 14px;
-  border-radius: 999px;
+  height: 36px;
+  padding: 0 12px;
+  border-radius: var(--via-r-item);
   background: transparent;
-  color: var(--via-tinta-2);
+  color: color-mix(in srgb, #ffffff 72%, transparent);
   font-size: 0.875rem;
   font-weight: 500;
   line-height: 1.4;
@@ -313,11 +345,11 @@
 
 .item:hover {
   background: var(--via-palco-superficie);
-  color: var(--via-navy);
+  color: #ffffff;
 }
 
 .item:hover .itemIcone {
-  color: var(--via-navy);
+  color: color-mix(in srgb, #ffffff 85%, transparent);
 }
 
 /* O CSS global sublinha link no hover: na navegação, nunca. */
@@ -338,7 +370,7 @@
   flex: none;
   width: 18px;
   height: 18px;
-  color: #506c84;
+  color: color-mix(in srgb, #ffffff 52%, transparent);
   transition: color var(--via-tr-estado);
 }
 
@@ -406,7 +438,7 @@
 
 .ladoSino :global(button):hover {
   background: var(--via-palco-superficie);
-  color: var(--via-navy);
+  color: #ffffff;
 }
 
 .contaLado {
@@ -769,7 +801,7 @@
     height: auto;
     min-height: 100dvh;
     overflow: visible;
-    background: var(--rn-commerce-background) fixed;
+    background: var(--via-canvas);
   }
 
   .lado {
@@ -884,20 +916,4 @@
   .casca .conteudo {
     padding: 0 !important;
   }
-}
-
-.casca .coluna, .casca .main { background: transparent; }
-.lado .marca, .topo .marcaCelular { display: inline-flex; height: auto; filter: none; }
-.lado .ladoRecolher button, .lado .ladoSino button, .lado .contaLadoNome { color: var(--via-navy); }
-.lado .contaLadoMeta { color: var(--via-tinta-3); }
-.lado .monograma { background: transparent; }
-.lado .ladoTitulo { font-size: 10px; letter-spacing: .1em; font-weight: 650; }
-.lado .item[aria-current='page'] .itemIcone { color: #82dbff; }
-.lado[data-recolhido] { border-radius: 40px; }
-@media(max-width:899px) {
-  .casca .topo { background: #ffffffef; border-bottom: 1px solid var(--rn-commerce-border); }
-  .casca .dock { background: #fffffff5; box-shadow: var(--rn-commerce-nav-shadow); border-radius: 28px; }
-  .casca .dockItem { color: var(--via-tinta-2); }
-  .casca .dockItem:is([aria-current=page],[data-ativo]) { color: var(--via-navy); }
-  .casca .dockItem:is([aria-current=page],[data-ativo]) .dockCapsula { background: var(--via-navy); color: white; }
 }

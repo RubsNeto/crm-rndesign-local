@@ -1,20 +1,32 @@
 {
-  "name": "Flow CRM | RN Design",
+  "name": "VIA Flow CRM",
   "short_name": "Flow CRM",
-  "description": "CRM da RN Design para gestão de leads, negócios, atividades e automações.",
+  "description": "CRM da Viver de IA para gestão de leads, negócios, atividades e automações.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
   "orientation": "portrait",
   "lang": "pt-BR",
-  "theme_color": "#0A2540",
-  "background_color": "#0A2540",
+  "theme_color": "#0A1F3B",
+  "background_color": "#0A1F3B",
   "icons": [
     {
-      "src": "/rn-icon.png",
-      "sizes": "384x384",
+      "src": "/pwa-192.png",
+      "sizes": "192x192",
       "type": "image/png",
       "purpose": "any"
+    },
+    {
+      "src": "/pwa-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/pwa-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
     },
     {
       "src": "/pwa-icon.svg",

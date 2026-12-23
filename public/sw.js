@@ -15,14 +15,15 @@
 // v4: a pagina passou a sair do servidor. A que estava guardada abria o app de antes.
 // O icone do app ja instalado e do sistema: no Android e no computador, o Chrome o
 // troca quando confere o manifest (pode levar um dia); no iPhone, so reinstalando.
-const CACHE = "flowcrm-v5";
+const CACHE = "flowcrm-v4";
 
 // App shell minimo pre-cacheado no install.
 const APP_SHELL = [
   "/",
   "/manifest.webmanifest",
   "/pwa-icon.svg",
-  "/rn-icon.png",
+  "/pwa-192.png",
+  "/pwa-512.png",
 ];
 
 // --- install: pre-cache do shell e ativacao imediata -----------------------

@@ -120,7 +120,7 @@ export function Evolucao({ id, rotuladoPor, metrica, subtitulo, pontos, interval
           >
             <defs>
               <linearGradient id={gradiente} x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stopColor={COR} stopOpacity={0.26} />
+                <stop offset="0%" stopColor={COR} stopOpacity={0.16} />
                 <stop offset="100%" stopColor={COR} stopOpacity={0.01} />
               </linearGradient>
             </defs>
@@ -157,7 +157,7 @@ export function Evolucao({ id, rotuladoPor, metrica, subtitulo, pontos, interval
               type="monotone"
               dataKey="valor"
               stroke={COR}
-              strokeWidth={2.8}
+              strokeWidth={2}
               strokeLinejoin="round"
               strokeLinecap="round"
               fill={`url(#${gradiente})`}
@@ -170,7 +170,7 @@ export function Evolucao({ id, rotuladoPor, metrica, subtitulo, pontos, interval
               type="monotone"
               dataKey="valor"
               stroke={COR}
-              strokeWidth={2.8}
+              strokeWidth={2}
               strokeDasharray="4 4"
               strokeLinejoin="round"
               fill="none"
@@ -184,7 +184,7 @@ export function Evolucao({ id, rotuladoPor, metrica, subtitulo, pontos, interval
                 type="monotone"
                 dataKey="valor"
                 stroke={COR}
-                strokeWidth={2.8}
+                strokeWidth={2}
                 strokeDasharray="4 4"
                 strokeLinejoin="round"
                 fill="none"
